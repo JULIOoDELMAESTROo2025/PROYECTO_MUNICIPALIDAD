@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesa de Partes Virtual - Municipalidad de Lambayeque</title>
+    <link rel="stylesheet" href="mesaparte.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="titulo">
+        <h1>Mesa de Partes Virtual</h1>
+        <h2>Municipalidad de Lambayeque</h2>
+    </div>
+
+    <div class="terminos">
+        <h3>Términos y Condiciones</h3>
+        <p>Antes de ingresar su documento, tenga en cuenta lo siguiente:</p>
+        <ol>
+            <li>Horario: 24/7, conforme al artículo 117 de la Ley N.º 27444.</li>
+            <li>Debe adjuntar archivo en PDF, firmado y legible.</li>
+            <li>Se enviará un voucher con N.º de expediente al correo registrado.</li>
+            <li>Si hay observaciones y no son subsanadas en 2 días hábiles, se considera no presentado.</li>
+            <li>Si hay fallas técnicas, presentar en Calle Bolívar N.º 400, Lambayeque.</li>
+            <li>Consultas: +51 912 558 038 o al +51 999 999 999.</li>
+        </ol>
+    </div>
+
+    <div class="formulario">
+
+        <form>
+            <div class="bloque">
+                <h4>Datos del Solicitante</h4>
+
+                <label>Tipo de Persona</label>
+                <select name="tipo_persona">
+                    <option value="juridica">Persona Jurídica</option>
+                    <option value="ciudadano">Ciudadano</option>
+                </select>
+
+                <label>RUC (si aplica)</label>
+                <input type="text" name="ruc">
+
+                <label>Razón Social</label>
+                <input type="text" name="razon_social">
+
+                <label>Tipo de Documento</label>
+                <input type="text" name="tipo_documento" value="DNI">
+
+                <label>N.º Documento</label>
+                <input type="text" name="nro_documento">
+
+                <label>Remitente</label>
+                <input type="text" name="remitente">
+
+                <label>Teléfono</label>
+                <input type="tel" name="telefono">
+
+                <label>Correo electrónico</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="bloque">
+                <h4>Datos del Documento</h4>
+
+                <label><input type="checkbox" name="reiterar"> Reiterar trámite</label>
+
+                <label>N.º Expediente</label>
+                <input type="text" name="nro_expediente">
+
+                <label>Año</label>
+                <input type="text" name="anio_expediente">
+
+                <label>Asunto</label>
+                <textarea name="asunto" maxlength="500"></textarea>
+
+                <label>Documento (PDF máx. 10MB)</label>
+                <input type="file" accept=".pdf">
+
+                <label>Folios</label>
+                <input type="number" name="folios">
+
+                <label>N.º de Oficio</label>
+                <input type="text" name="numero_oficio">
+
+                <label>Mensaje adicional</label>
+                <textarea name="mensaje" maxlength="600"></textarea>
+            </div>
+
+            <div class="bloque">
+                <label><input type="checkbox" name="acepta"> Acepto notificación electrónica y términos legales</label>
+            </div>
+
+            <div class="bloque">
+                <button type="button">Enviar trámite</button>
+                <a href="index.html"><button type="button">Cancelar</button></a>
+                
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>© Oficina de Tecnologías de la Información - Municipalidad de Lambayeque</p>
+    </div>
+
+</div>
+
+</body>
+</html>

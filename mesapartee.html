@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Partes - Municipalidad de Lambayeque</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="indexx.html" class="logo">
+                <img src="IMG/logo1.png" alt="Logo" style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                Municipalidad de Lambayeque
+            </a>
+            <ul class="nav-menu">
+                <li><a href="indexx.html" class="nav-link">Inicio</a></li>
+                <li><a href="nosotross.html" class="nav-link">Nosotros</a></li>
+                <li><a href="mesapartee.html" class="nav-link">Mesa de Partes</a></li>
+                <li><a href="seguimiento.html" class="nav-link">Seguimiento</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Mesa de Partes Digital</h1>
+            <p class="hero-subtitle">Trámites rápidos, seguros y disponibles 24/7</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div id="successMessage" class="card" style="background: linear-gradient(135deg, #10b981, #059669); color: white; display: none; text-align: center;">
+            <h2>¡Trámite Enviado Exitosamente!</h2>
+            <p style="font-size: 1.2rem; margin: 1rem 0;">Su número de expediente es:</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 0.5rem; font-size: 1.5rem; font-weight: bold; margin: 1rem 0;">
+                <span id="numeroExpediente"></span>
+            </div>
+            <p>Guarde este número para consultar el estado de su trámite en la sección de seguimiento.</p>
+            <div style="margin-top: 2rem;">
+                <a href="seguimiento.html" class="btn" style="background: white; color: #10b981; margin-right: 1rem;">Consultar Estado</a>
+                <button onclick="nuevoTramite()" class="btn" style="background: rgba(255,255,255,0.2); color: white;">Nuevo Trámite</button>
+            </div>
+        </div>
+
+        <section class="card" id="formTramite">
+            <h2 style="color: var(--text-primary); margin-bottom: 2rem;">Iniciar Trámite</h2>
+            <form action="procesar_mesa_partes.php" method="POST" enctype="multipart/form-data">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Documento</label>
+                        <select name="tipo_documento" class="form-input" required>
+                            <option value="">Seleccione tipo de documento</option>
+                            <option value="Carta">Carta</option>
+                            <option value="Oficio">Oficio</option>
+                            <option value="Memorándum">Memorándum</option>
+                            <option value="Resolución">Resolución</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Asunto</label>
+                        <input type="text" name="asunto" class="form-input" placeholder="Ingrese el asunto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Remitente</label>
+                        <input type="text" name="remitente" class="form-input" placeholder="Nombre completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Correo Electrónico</label>
+                        <input type="email" name="email" class="form-input" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">Descripción</label>
+                        <textarea name="descripcion" class="form-input" rows="4" placeholder="Describa el contenido del documento" required></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">Adjuntar Archivo</label>
+                        <input type="file" name="archivo" class="form-input" accept=".pdf,.doc,.docx,.jpg,.png">
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">Enviar Trámite</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2 style="color: var(--text-primary); margin-bottom: 2rem;">Guía de Trámites</h2>
+            <div class="grid grid-2">
+                <div>
+                    <h3>📋 Trámites Disponibles</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;">✅ Solicitud de licencias</li>
+                        <li style="margin-bottom: 0.5rem;">✅ Declaración de impuestos</li>
+                        <li style="margin-bottom: 0.5rem;">✅ Registro de documentos</li>
+                        <li style="margin-bottom: 0.5rem;">✅ Consultas y reclamos</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>📞 Contacto Directo</h3>
+                    <p><strong>WhatsApp:</strong> +51 912 558 038</p>
+                    <p><strong>Correo:</strong> mesaparte@munilambayeque.gob.pe</p>
+                    <p><strong>Horario:</strong> 24/7</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); color: white;">
+            <h2 style="margin-bottom: 2rem; text-align: center;">Estadísticas de Mesa de Partes</h2>
+            <div class="grid grid-3">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold;">5,000+</div>
+                    <div>Trámites mensuales</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold;">98%</div>
+                    <div>Satisfacción usuarios</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold;">24h</div>
+                    <div>Tiempo promedio respuesta</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Municipalidad Provincial de Lambayeque. Todos los derechos reservados.</p>
+            <p>Servicio digital moderno para la comunidad lambayecana.</p>
+        </div>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+        const expediente = urlParams.get('expediente');
+        
+        if (success && expediente) {
+            document.getElementById('formTramite').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('numeroExpediente').textContent = expediente;
+            
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        
+        function nuevoTramite() {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('formTramite').style.display = 'block';
+            document.querySelector('form').reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #2563eb;
+}
+
+.header .logo {
+    max-width: 100px;
+    display: block;
+    margin: 0 auto 15px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.title-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    border-radius: 8px;
+    margin: 0 -30px 30px -30px;
+}
+
+.title-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.title-section p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    padding: 35px;
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+}
+
+.field {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.field small {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1e293b;
+    font-size: 18px;
+    text-align: center;
+}
+
+.field input[type="text"],
+.field select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    background: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.field input[type="text"]:focus,
+.field select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    transform: translateY(-2px);
+    background: #fafbff;
+}
+
+.search-icon {
+    text-align: center;
+    margin-bottom: 25px;
+    opacity: 0.7;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.primary-btn {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    min-width: 140px;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+}
+
+.secondary-btn {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #64748b, #475569);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+    min-width: 140px;
+}
+
+.secondary-btn:hover {
+    background: linear-gradient(135deg, #475569, #334155);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(100, 116, 139, 0.5);
+}
+
+.note {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-left: 4px solid #2563eb;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.note p {
+    margin: 8px 0;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.footer .links a {
+    margin: 0 8px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer .links a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}

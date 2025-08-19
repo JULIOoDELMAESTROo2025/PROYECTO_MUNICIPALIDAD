@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta tu Trámite - Municipalidad de Lambayeque</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="seguimiento.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="IMG/logo1.png" alt="Escudo de Lambayeque" class="logo">
+        <h1>Municipalidad Provincial de Lambayeque</h1>
+    </div>
+
+    <div class="title-section">
+        <h2>Consulta el estado de tu trámite</h2>
+        <p>INGRESA TU NÚMERO DE EXPEDIENTE:</p>
+    </div>
+
+    <div class="form-section">
+        <div class="search-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8" stroke="#2563eb" stroke-width="2"/>
+                <path d="m21 21-4.35-4.35" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        
+        <form action="procesar_seguimiento.php" method="POST">
+            <div class="field">
+                <label for="expediente">Número de Expediente:</label>
+                <input type="text" id="expediente" name="expediente" 
+                       placeholder="EXP-2025-001" 
+                       pattern="EXP-[0-9]{4}-[0-9]{3}" 
+                       title="Formato: EXP-YYYY-XXX (Ejemplo: EXP-2025-001)"
+                       required>
+                <small>Ingrese el número completo que recibió al enviar su trámite</small>
+            </div>
+            
+            <div class="field button-group">
+                <button type="submit" class="primary-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Buscar Trámite
+                </button>
+                <a href="indexx.html" class="secondary-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 12H5m7-7-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Volver al Inicio
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="note">
+        <p>* Ingrese el número de expediente que recibió al enviar su trámite.</p>
+        <p>* El formato debe ser: EXP-YYYY-XXX (Ejemplo: EXP-2025-001)</p>
+        <p>* Si no recuerda su número de expediente, contacte con la municipalidad.</p>
+    </div>
+
+    <div class="footer">
+        <p>Lambayeque ciudad evocadora, benemérita y generosa — Capital del turismo</p>
+        <div class="links">
+            <a href="mesapartee.html">Libro de reclamaciones</a> |
+            <a href="https://munilambayeque.gob.pe">Municipalidad provincial de Lambayeque</a> |
+            <a href="https://www.transparencia.gob.pe">Portal de transparencia</a>
+        </div>
+        <p>Síguenos: <a href="https://www.youtube.com/@NardellaJ">YouTube</a></p>
+        <p>© 2025 Municipalidad Provincial de Lambayeque – Derechos Reservados.</p>
+        <p>Av. Bolívar N° 400</p>
+    </div>
+
+</div>
+
+</body>
+</html>
